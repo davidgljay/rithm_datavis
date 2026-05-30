@@ -143,23 +143,40 @@
   .nav-arrow:disabled { opacity: 0.25; cursor: default; }
   .nav-arrow:disabled:hover { background: rgba(255,255,255,0.1); }
 
-  /* ── PHOTO STRIP (full width, above columns) ── */
+  /* ── PHOTO CAROUSEL ── */
   .photo-strip {
     border-top: 3px solid var(--orange);
-    padding: 20px 32px;
+    padding: 16px 0 16px;
     background: var(--cream);
     border-bottom: 1px solid var(--border);
+    position: relative;
   }
-  .photo-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+  .photo-strip .panel-title {
+    padding: 0 20px;
+    margin-bottom: 12px;
+  }
+  .carousel-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .carousel-track-outer {
+    overflow: hidden;
+    flex: 1;
+    margin: 0 48px;
+  }
+  .carousel-track {
+    display: flex;
     gap: 10px;
+    transition: transform 0.35s ease;
+    will-change: transform;
   }
   .photo-thumb {
-    aspect-ratio: 1;
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
     border-radius: 7px;
     object-fit: cover;
-    width: 100%;
     background: var(--border);
     border: 2px solid transparent;
     transition: border-color 0.2s, transform 0.2s;
@@ -170,15 +187,41 @@
     transform: scale(1.03);
   }
   .photo-placeholder {
-    aspect-ratio: 1;
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
     border-radius: 7px;
     background: var(--warm-gray);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--text-muted);
-    font-size: 24px;
+    font-size: 28px;
   }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--red-dark);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .carousel-btn:hover { background: var(--orange); }
+  .carousel-btn:disabled { opacity: 0.25; cursor: default; }
+  .carousel-btn:disabled:hover { background: var(--red-dark); }
+  .carousel-btn.c-prev { left: 8px; }
+  .carousel-btn.c-next { right: 8px; }
 
   /* ── MAIN CONTENT ── */
   .main {
@@ -186,13 +229,37 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0;
+    min-width: 0;
   }
 
   .panel {
-    padding: 24px 32px;
+    padding: 24px 20px;
     border-right: 1px solid var(--border);
+    min-width: 0;
+    overflow: hidden;
   }
   .panel:last-child { border-right: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    .chart-section { padding: 0 16px; }
+    .month-nav { padding: 0 52px 16px; }
+    .month-pill.active { font-size: 24px; padding: 0 10px; }
+    .month-pill.adjacent { font-size: 12px; }
+
+    .photo-strip { padding: 12px 0; }
+    .carousel-track-outer { margin: 0 44px; }
+    .photo-thumb, .photo-placeholder { width: 120px; height: 120px; }
+
+    .main { grid-template-columns: 1fr; }
+    .panel { padding: 20px 16px; border-right: none; border-bottom: 1px solid var(--border); }
+    .panel:last-child { border-bottom: none; }
+
+    .links-section { max-height: none; }
+    .link-list { max-height: 220px; }
+    .convo-meta { flex-wrap: wrap; gap: 6px; }
+  }
 
   .panel-title {
     font-size: 10px;
@@ -379,10 +446,16 @@
   <button class="nav-arrow right" id="nextBtn" onclick="navigate(1)">&#8594;</button>
 </div>
 
-<!-- Photos: full-width strip -->
+<!-- Photos: carousel -->
 <div class="photo-strip">
   <div class="panel-title">From the Group</div>
-  <div class="photo-grid" id="photoGrid"></div>
+  <div class="carousel-wrap">
+    <button class="carousel-btn c-prev" id="cPrev" onclick="carouselMove(-1)">&#8592;</button>
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="photoGrid"></div>
+    </div>
+    <button class="carousel-btn c-next" id="cNext" onclick="carouselMove(1)">&#8594;</button>
+  </div>
 </div>
 
 <!-- Main two-column content -->
@@ -439,21 +512,21 @@ const DATA = {
       {"filename": "00000100-PHOTO-2025-09-27-15-01-05.jpg"}
     ],
     "featured_links": [
-      {"url": "https://www.insidephilanthropy.com/home/philanthropy-can-and-must-protect-human-connection-in-the-age-of-ai", "domain": "insidephilanthropy.com"},
-      {"url": "https://www.nytimes.com/2025/09/14/us/chatbot-god.html", "domain": "nytimes.com"},
-      {"url": "https://quire.substack.com/p/ai-companions-for-children-managing", "domain": "quire.substack.com"},
-      {"url": "https://alignmentalignment.ai/caaac", "domain": "alignmentalignment.ai"},
-      {"url": "https://en.wikipedia.org/wiki/Earth_Liberation_Front", "domain": "en.wikipedia.org"},
-      {"url": "https://openai.com/index/building-towards-age-prediction/", "domain": "openai.com"},
-      {"url": "https://substack.com/@odistp", "domain": "substack.com"},
-      {"url": "https://www.theatlantic.com/ideas/archive/2025/09/awe-wonder-political-emotion-darkness-overcome/684209/", "domain": "theatlantic.com"},
-      {"url": "https://www.theguardian.com/technology/2025/sep/16/i-love-you-too-my-familys-creepy-unsettling-week-with-an-ai-toy", "domain": "theguardian.com"},
-      {"url": "https://kathyhirshpasek.com/", "domain": "kathyhirshpasek.com"},
-      {"url": "https://openai.com/index/teen-safety-freedom-and-privacy/", "domain": "openai.com"},
-      {"url": "https://nymag.com/intelligencer/article/san-francisco-ai-boom-artificial-intelligence-tech-industry-kids.html", "domain": "nymag.com"},
-      {"url": "https://www.youtube.com/watch?v=O_Q1hoEhfk4", "domain": "youtube.com"},
-      {"url": "https://www.wired.com/story/silicon-valley-politics-shift/", "domain": "wired.com"},
-      {"url": "https://news.harvard.edu/gazette/story/2025/09/how-ai-could-radically-change-schools-by-2050/", "domain": "news.harvard.edu"}
+      {"url": "https://www.insidephilanthropy.com/home/philanthropy-can-and-must-protect-human-connection-in-the-age-of-ai", "title": "Philanthropy Can And Must Protect Human Connection In The Age Of AI", "domain": "insidephilanthropy.com"},
+      {"url": "https://www.nytimes.com/2025/09/14/us/chatbot-god.html", "title": "Chatbot God", "domain": "nytimes.com"},
+      {"url": "https://quire.substack.com/p/ai-companions-for-children-managing", "title": "AI Companions For Children Managing", "domain": "quire.substack.com"},
+      {"url": "https://alignmentalignment.ai/caaac", "title": "Aligning the Aligners — AI Safety Satire", "domain": "alignmentalignment.ai"},
+      {"url": "https://en.wikipedia.org/wiki/Earth_Liberation_Front", "title": "Earth Liberation Front — Wikipedia", "domain": "en.wikipedia.org"},
+      {"url": "https://openai.com/index/building-towards-age-prediction/", "title": "Building Towards Age Prediction", "domain": "openai.com"},
+      {"url": "https://substack.com/@odistp", "title": "Odist's Substack — writing on intimacy", "domain": "substack.com"},
+      {"url": "https://www.theatlantic.com/ideas/archive/2025/09/awe-wonder-political-emotion-darkness-overcome/684209/", "title": "Article from theatlantic.com", "domain": "theatlantic.com"},
+      {"url": "https://www.theguardian.com/technology/2025/sep/16/i-love-you-too-my-familys-creepy-unsettling-week-with-an-ai-toy", "title": "I Love You Too My Familys Creepy Unsettling Week With An AI Toy", "domain": "theguardian.com"},
+      {"url": "https://kathyhirshpasek.com/", "title": "Kathy Hirsh-Pasek — Playful Learning Research", "domain": "kathyhirshpasek.com"},
+      {"url": "https://openai.com/index/teen-safety-freedom-and-privacy/", "title": "Teen Safety Freedom And Privacy", "domain": "openai.com"},
+      {"url": "https://nymag.com/intelligencer/article/san-francisco-ai-boom-artificial-intelligence-tech-industry-kids.html", "title": "San Francisco AI Boom Artificial Intelligence Tech Industry Kids", "domain": "nymag.com"},
+      {"url": "https://www.youtube.com/watch?v=O_Q1hoEhfk4", "title": "YouTube Video (Sep thread)", "domain": "youtube.com"},
+      {"url": "https://www.wired.com/story/silicon-valley-politics-shift/", "title": "Silicon Valley Politics Shift", "domain": "wired.com"},
+      {"url": "https://news.harvard.edu/gazette/story/2025/09/how-ai-could-radically-change-schools-by-2050/", "title": "How AI Could Radically Change Schools By 2050", "domain": "news.harvard.edu"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 17, "participant_count": 8, "start_date": "2025-09-16", "summary": "AI safety goes mainstream: Jason Weeby sparked a discussion on what happens when AI safety reaches mainstream culture — including whether there could be 'AI Liberation Front'-style movements. Peggy, David Jay, Cyra, and nahom sisay weighed in on self-regulation vs. government oversight."},
@@ -485,26 +558,24 @@ const DATA = {
     ],
 
     "featured_links": [
-      {"url": "https://www.wsj.com/tech/ai/meta-will-begin-using-ai-chatbot-conversations-to-target-ads-291093d3", "domain": "wsj.com"},
-      {"url": "https://www.nytimes.com/2025/10/06/opinion/politics/how-to-save-the-american-experiment.html", "domain": "nytimes.com"},
-      {"url": "https://www.theatlantic.com/technology/2025/10/friend-ai-companion-ads/684451/", "domain": "theatlantic.com"},
-      {"url": "https://arxiv.org/pdf/2510.06105", "domain": "arxiv.org"},
-      {"url": "https://archive.is/2025.08.30-000952/https://www.newyorker.com/culture/the-weekend-essay/the-trouble-with-friends", "domain": "newyorker.com (archived)"},
-      {"url": "https://podcasts.apple.com/us/podcast/search-engine/id1614253637?i=1000731044797", "domain": "podcasts.apple.com"},
-      {"url": "https://joinreboot.org/p/ai-psychosis", "domain": "joinreboot.org"},
-      {"url": "https://podcasts.apple.com/us/podcast/kill-switch/id1449757372?i=1000731948555", "domain": "podcasts.apple.com"},
-      {"url": "https://fortune.com/2025/10/10/a-3-person-policy-non-profit-that-worked-on-californias-ai-safety-law-is-publicly-accusing-openai-of-intimidation-tactics/", "domain": "fortune.com"},
-      {"url": "https://time.com/7326718/sora-2-ai-fake-videos-social-media/", "domain": "time.com"},
-      {"url": "https://www.aipuritytest.org/", "domain": "aipuritytest.org"},
-      {"url": "https://gizmodo.com/ohio-lawmaker-wants-to-ban-marriage-between-humans-and-ai-chatbots-2000672216", "domain": "gizmodo.com"},
-      {"url": "https://www.nytimes.com/2025/10/28/style/48-hours-without-ai.html", "domain": "nytimes.com"},
-      {"url": "https://www.wired.com/story/ai-teacher-inside-alpha-school/", "domain": "wired.com"},
-      {"url": "https://www.nytimes.com/2025/10/28/opinion/openai-chatgpt-safety.html", "domain": "nytimes.com"},
-      {"url": "https://techjusticelaw.org/2025/10/29/tjlp-statement-on-character-ais-new-age-restriction/", "domain": "techjusticelaw.org"},
-      {"url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=67750", "domain": "hbs.edu"},
-      {"url": "https://www.nosonovember.org/", "domain": "nosonovember.org"},
-      {"url": "https://youtu.be/jo4Ze2c_hAY", "domain": "youtu.be"},
-      {"url": "https://www.linkedin.com/posts/the-rithm-project_humanconnection-responsibleai-youthsafety-activity-7379561988726718464-l8iD", "domain": "linkedin.com/rithm-project"}
+      {"url": "https://www.wsj.com/tech/ai/meta-will-begin-using-ai-chatbot-conversations-to-target-ads-291093d3", "title": "Meta Will Begin Using AI Chatbot Conversations To Target Ads 291093D3", "domain": "wsj.com"},
+      {"url": "https://www.nytimes.com/2025/10/06/opinion/politics/how-to-save-the-american-experiment.html", "title": "How To Save The American Experiment", "domain": "nytimes.com"},
+      {"url": "https://www.theatlantic.com/technology/2025/10/friend-ai-companion-ads/684451/", "title": "Article from theatlantic.com", "domain": "theatlantic.com"},
+      {"url": "https://arxiv.org/pdf/2510.06105", "title": "AI Companion Research Paper (arXiv)", "domain": "arxiv.org"},
+      {"url": "https://joinreboot.org/p/ai-psychosis", "title": "AI Psychosis", "domain": "joinreboot.org"},
+      {"url": "https://fortune.com/2025/10/10/a-3-person-policy-non-profit-that-worked-on-californias-ai-safety-law-is-publicly-accusing-openai-of-intimidation-tactics/", "title": "A 3 Person Policy Non Profit That Worked On Californias AI Safety Law Is Publicly Accusing Openai Of Intimidation Tactics", "domain": "fortune.com"},
+      {"url": "https://time.com/7326718/sora-2-ai-fake-videos-social-media/", "title": "Sora 2 AI Fake Videos Social Media", "domain": "time.com"},
+      {"url": "https://www.aipuritytest.org/", "title": "AI Purity Test", "domain": "aipuritytest.org"},
+      {"url": "https://gizmodo.com/ohio-lawmaker-wants-to-ban-marriage-between-humans-and-ai-chatbots-2000672216", "title": "Ohio Lawmaker Wants To Ban Marriage Between Humans And AI Chatbots 2000672216", "domain": "gizmodo.com"},
+      {"url": "https://www.nytimes.com/2025/10/28/style/48-hours-without-ai.html", "title": "48 Hours Without AI", "domain": "nytimes.com"},
+      {"url": "https://www.wired.com/story/ai-teacher-inside-alpha-school/", "title": "AI Teacher Inside Alpha School", "domain": "wired.com"},
+      {"url": "https://www.nytimes.com/2025/10/28/opinion/openai-chatgpt-safety.html", "title": "Openai Chatgpt Safety", "domain": "nytimes.com"},
+      {"url": "https://techjusticelaw.org/2025/10/29/tjlp-statement-on-character-ais-new-age-restriction/", "title": "Tjlp Statement On Character Ais New Age Restriction", "domain": "techjusticelaw.org"},
+      {"url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=67750", "title": "HBS Faculty Research on AI and Relationships", "domain": "hbs.edu"},
+      {"url": "https://www.nosonovember.org/", "title": "No Social November", "domain": "nosonovember.org"},
+      {"url": "https://youtu.be/jo4Ze2c_hAY", "title": "YouTube Video (Oct thread)", "domain": "youtu.be"},
+      {"url": "https://www.nature.com/articles/s44271-025-00329-z", "title": "S44271 025 00329 Z", "domain": "nature.com"},
+      {"url": "https://www.chinatalk.media/p/why-america-builds-ai-girlfriends", "title": "Why America Builds AI Girlfriends", "domain": "chinatalk.media"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 7, "participant_count": 2, "start_date": "2025-10-24", "summary": "AI companionship research: Ali Lee drove an extended conversation about AI companionship research findings, building on the group's ongoing thread about what healthy human-AI relationships look like."},
@@ -537,22 +608,21 @@ const DATA = {
       {"filename": "00000224-PHOTO-2025-11-30-13-14-05.jpg"}
     ],
     "featured_links": [
-      {"url": "https://cdn.openai.com/pdf/OAI%20Teen%20Safety%20Blueprint.pdf", "domain": "cdn.openai.com"},
-      {"url": "https://techjusticelaw.org/2025/11/06/social-media-victims-law-center-and-tech-justice-law-project-lawsuits-accuse-chatgpt-of-emotional-manipulation-supercharging-ai-delusions-and-acting-as-a-suicide-coach/", "domain": "techjusticelaw.org"},
-      {"url": "https://www.reuters.com/world/china/chinas-xi-pushes-global-ai-body-apec-counter-us-2025-11-01/", "domain": "reuters.com"},
-      {"url": "https://newconsumer.com/2024/09/consumer-trends-highlights-digital-natives-tiktok-china-food-as-medicine/", "domain": "newconsumer.com"},
-      {"url": "https://www.nature.com/articles/s44271-025-00329-z", "domain": "nature.com"},
-      {"url": "https://www.chinatalk.media/p/why-america-builds-ai-girlfriends", "domain": "chinatalk.media"},
-      {"url": "https://replacement.ai/", "domain": "replacement.ai"},
-      {"url": "https://openai.com/index/fighting-nyt-user-privacy-invasion/", "domain": "openai.com"},
-      {"url": "https://www.nytimes.com/2025/11/11/opinion/iphone-therapy-meditation-mindfulness.html", "domain": "nytimes.com"},
-      {"url": "https://nurtureos.ai/", "domain": "nurtureos.ai"},
-      {"url": "https://publicinterestnetwork.org/wp-content/uploads/2025/11/TOYLAND-2025-11-13-6a.pdf", "domain": "publicinterestnetwork.org"},
-      {"url": "https://www.bbc.com/news/stories-54526345", "domain": "bbc.com"},
-      {"url": "https://open.substack.com/pub/priyaparker/p/40-magical-questions-holidays", "domain": "priyaparker.substack.com"},
-      {"url": "https://secretnyc.co/worlds-first-ai-dating-cafe-opening-nyc-december/", "domain": "secretnyc.co"},
-      {"url": "https://techcrunch.com/2025/11/11/a-former-physician-has-launched-robyn-an-empathetic-ai-companion/", "domain": "techcrunch.com"},
-      {"url": "https://meeno.com/", "domain": "meeno.com"}
+      {"url": "https://cdn.openai.com/pdf/OAI%20Teen%20Safety%20Blueprint.pdf", "title": "OpenAI Teen Safety Blueprint (PDF)", "domain": "cdn.openai.com"},
+      {"url": "https://techjusticelaw.org/2025/11/06/social-media-victims-law-center-and-tech-justice-law-project-lawsuits-accuse-chatgpt-of-emotional-manipulation-supercharging-ai-delusions-and-acting-as-a-suicide-coach/", "title": "Social Media Victims Law Center And Tech Justice Law Project Lawsuits Accuse Chatgpt Of Emotional Manipulation Supercharging AI Delusions And Acting As A Suicide Coach", "domain": "techjusticelaw.org"},
+      {"url": "https://www.reuters.com/world/china/chinas-xi-pushes-global-ai-body-apec-counter-us-2025-11-01/", "title": "Chinas Xi Pushes Global AI Body Apec Counter US 2025 11 01", "domain": "reuters.com"},
+      {"url": "https://www.nature.com/articles/s44271-025-00329-z", "title": "S44271 025 00329 Z", "domain": "nature.com"},
+      {"url": "https://www.chinatalk.media/p/why-america-builds-ai-girlfriends", "title": "Why America Builds AI Girlfriends", "domain": "chinatalk.media"},
+      {"url": "https://replacement.ai/", "title": "Replacement.ai", "domain": "replacement.ai"},
+      {"url": "https://openai.com/index/fighting-nyt-user-privacy-invasion/", "title": "Fighting NYT User Privacy Invasion", "domain": "openai.com"},
+      {"url": "https://www.nytimes.com/2025/11/11/opinion/iphone-therapy-meditation-mindfulness.html", "title": "Iphone Therapy Meditation Mindfulness", "domain": "nytimes.com"},
+      {"url": "https://nurtureos.ai/", "title": "NurtureOS — AI Parenting Tool", "domain": "nurtureos.ai"},
+      {"url": "https://publicinterestnetwork.org/wp-content/uploads/2025/11/TOYLAND-2025-11-13-6a.pdf", "title": "Toyland 2025 Report (PDF)", "domain": "publicinterestnetwork.org"},
+      {"url": "https://www.bbc.com/news/stories-54526345", "title": "Stories 54526345", "domain": "bbc.com"},
+      {"url": "https://open.substack.com/pub/priyaparker/p/40-magical-questions-holidays", "title": "40 Magical Questions Holidays", "domain": "open.substack.com"},
+      {"url": "https://secretnyc.co/worlds-first-ai-dating-cafe-opening-nyc-december/", "title": "Worlds First AI Dating Cafe Opening NYC December", "domain": "secretnyc.co"},
+      {"url": "https://techcrunch.com/2025/11/11/a-former-physician-has-launched-robyn-an-empathetic-ai-companion/", "title": "A Former Physician Has Launched Robyn An Empathetic AI Companion", "domain": "techcrunch.com"},
+      {"url": "https://meeno.com/", "title": "Meeno — AI Social Skills App", "domain": "meeno.com"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 9, "participant_count": 4, "start_date": "2025-11-12", "summary": "AI billboard in SF: Someone spotted a billboard raising questions about AI and human connection in San Francisco, sparking a 9-message conversation about what it signals culturally."},
@@ -585,26 +655,22 @@ const DATA = {
       {"filename": "00000257-PHOTO-2025-12-11-13-09-17.jpg"}
     ],
     "featured_links": [
-      {"url": "https://therithmproject.substack.com/p/the-ai-effect-20", "domain": "therithmproject.substack.com"},
-      {"url": "https://www.nytimes.com/2025/11/21/nyregion/nyc-nightlife-no-phones.html", "domain": "nytimes.com"},
-      {"url": "https://www.arxiv.org/pdf/2512.01991", "domain": "arxiv.org"},
-      {"url": "https://www.nytimes.com/2025/12/07/opinion/meta-facebook-ruling-algorithms.html", "domain": "nytimes.com"},
-      {"url": "https://podcasts.apple.com/us/podcast/everything-is-television/id1594471023?i=1000736732047", "domain": "podcasts.apple.com"},
-      {"url": "https://data-workers.org/michael/", "domain": "data-workers.org"},
-      {"url": "https://dayofai.org/units/the-cognitive-card-game", "domain": "dayofai.org"},
-      {"url": "https://www.iowaattorneygeneral.gov/media/cms/12_68B5C629180F6.pdf", "domain": "iowaattorneygeneral.gov"},
-      {"url": "https://www.nature.com/articles/d41586-025-03568-6", "domain": "nature.com"},
-      {"url": "https://www.obama.org/programs/leaders/", "domain": "obama.org"},
-      {"url": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/", "domain": "whitehouse.gov"},
-      {"url": "https://openai.com/index/disney-sora-agreement/", "domain": "openai.com"},
-      {"url": "https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/", "domain": "pewresearch.org"},
-      {"url": "https://www.mlive.com/news/kalamazoo/2025/11/michigans-ugly-sweater-party-pioneers-plan-last-nog-for-25th-anniversary.html", "domain": "mlive.com"},
-      {"url": "https://crpe.substack.com/p/the-lightbulb-stage-of-ai-in-education", "domain": "crpe.substack.com"},
-      {"url": "https://mitmedialab.github.io/student-voices-in-ai/", "domain": "mitmedialab.github.io"},
-      {"url": "https://arxiv.org/abs/2510.01395", "domain": "arxiv.org"},
-      {"url": "https://time.com/7341181/ai-toys-kids-danger/", "domain": "time.com"},
-      {"url": "https://microsoft.ai/news/its-about-time-the-copilot-usage-report-2025/", "domain": "microsoft.ai"},
-      {"url": "https://paris-conference.com/wp-content/uploads/2025/11/patton-joy.pdf", "domain": "paris-conference.com"}
+      {"url": "https://therithmproject.substack.com/p/the-ai-effect-20", "title": "The AI Effect 20", "domain": "therithmproject.substack.com"},
+      {"url": "https://www.nytimes.com/2025/11/21/nyregion/nyc-nightlife-no-phones.html", "title": "NYC Nightlife No Phones", "domain": "nytimes.com"},
+      {"url": "https://www.arxiv.org/pdf/2512.01991", "title": "AI Research Preprint (arXiv)", "domain": "arxiv.org"},
+      {"url": "https://www.nytimes.com/2025/12/07/opinion/meta-facebook-ruling-algorithms.html", "title": "Meta Facebook Ruling Algorithms", "domain": "nytimes.com"},
+      {"url": "https://data-workers.org/michael/", "title": "Michael — Data Workers", "domain": "data-workers.org"},
+      {"url": "https://dayofai.org/units/the-cognitive-card-game", "title": "The Cognitive Card Game", "domain": "dayofai.org"},
+      {"url": "https://www.nature.com/articles/d41586-025-03568-6", "title": "D41586 025 03568 6", "domain": "nature.com"},
+      {"url": "https://www.obama.org/programs/leaders/", "title": "Obama Foundation Leaders Program", "domain": "obama.org"},
+      {"url": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/", "title": "Eliminating State Law Obstruction Of National Artificial Intelligence Policy", "domain": "whitehouse.gov"},
+      {"url": "https://openai.com/index/disney-sora-agreement/", "title": "Disney Sora Agreement", "domain": "openai.com"},
+      {"url": "https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/", "title": "Teens Social Media And AI Chatbots 2025", "domain": "pewresearch.org"},
+      {"url": "https://crpe.substack.com/p/the-lightbulb-stage-of-ai-in-education", "title": "The Lightbulb Stage Of AI In Education", "domain": "crpe.substack.com"},
+      {"url": "https://mitmedialab.github.io/student-voices-in-ai/", "title": "MIT Media Lab: Student Voices in AI", "domain": "mitmedialab.github.io"},
+      {"url": "https://arxiv.org/abs/2510.01395", "title": "AI Sycophancy and User Wellbeing (arXiv)", "domain": "arxiv.org"},
+      {"url": "https://time.com/7341181/ai-toys-kids-danger/", "title": "AI Toys Kids Danger", "domain": "time.com"},
+      {"url": "https://microsoft.ai/news/its-about-time-the-copilot-usage-report-2025/", "title": "Its About Time The Copilot Usage Report 2025", "domain": "microsoft.ai"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 8, "participant_count": 5, "start_date": "2025-12-10", "summary": "ChatGPT personality picker: Michelle Culver shared that ChatGPT prompted her to pick a new personality, sparking an 8-message thread joking and reflecting on AI persona customization and what it means for identity."},
@@ -637,19 +703,19 @@ const DATA = {
       {"filename": "00000351-PHOTO-2026-01-28-18-48-08.jpg"}
     ],
     "featured_links": [
-      {"url": "https://www.nytimes.com/2025/12/24/opinion/community-housing-friendship.html", "domain": "nytimes.com"},
-      {"url": "https://www.nytimes.com/2026/01/07/opinion/near-death-conference-grief-chicago.html", "domain": "nytimes.com"},
-      {"url": "https://techcrunch.com/2026/01/07/google-and-character-ai-negotiate-first-major-settlements-in-teen-chatbot-death-cases/", "domain": "techcrunch.com"},
-      {"url": "https://www.washingtonpost.com/technology/2026/01/09/new-approach-living-good-life-might-come-an-unlikely-place/", "domain": "washingtonpost.com"},
-      {"url": "https://www.luizasnewsletter.com/p/chinas-approach-to-ai-anthropomorphism", "domain": "luizasnewsletter.com"},
-      {"url": "https://www.library.hbs.edu/working-knowledge/get-off-your-phone-debora-spar-on-love-in-the-ai-age", "domain": "library.hbs.edu"},
-      {"url": "https://open.substack.com/pub/therithmproject/p/the-irreplaceable-spark-of-human", "domain": "therithmproject.substack.com"},
-      {"url": "https://open.substack.com/pub/therithmproject/p/building-toward-a-tipping-point", "domain": "therithmproject.substack.com"},
-      {"url": "https://www.nytimes.com/2026/01/30/opinion/ai-social-skills-relationships.html", "domain": "nytimes.com"},
-      {"url": "https://www.theverge.com/ai-artificial-intelligence/871006/social-network-facebook-for-ai-agents-moltbook-moltbot-openclaw", "domain": "theverge.com"},
-      {"url": "https://open.substack.com/pub/marisol584626/p/why-i-started-knitting", "domain": "marisol584626.substack.com"},
-      {"url": "https://www.youtube.com/watch?v=wwMAdSqOY2A", "domain": "youtube.com"},
-      {"url": "https://glendamacatangay.com/", "domain": "glendamacatangay.com"}
+      {"url": "https://www.nytimes.com/2025/12/24/opinion/community-housing-friendship.html", "title": "Community Housing Friendship", "domain": "nytimes.com"},
+      {"url": "https://www.nytimes.com/2026/01/07/opinion/near-death-conference-grief-chicago.html", "title": "Near Death Conference Grief Chicago", "domain": "nytimes.com"},
+      {"url": "https://techcrunch.com/2026/01/07/google-and-character-ai-negotiate-first-major-settlements-in-teen-chatbot-death-cases/", "title": "Google And Character AI Negotiate First Major Settlements In Teen Chatbot Death Cases", "domain": "techcrunch.com"},
+      {"url": "https://www.washingtonpost.com/technology/2026/01/09/new-approach-living-good-life-might-come-an-unlikely-place/", "title": "New Approach Living Good Life Might Come An Unlikely Place", "domain": "washingtonpost.com"},
+      {"url": "https://www.luizasnewsletter.com/p/chinas-approach-to-ai-anthropomorphism", "title": "Chinas Approach To AI Anthropomorphism", "domain": "luizasnewsletter.com"},
+      {"url": "https://www.library.hbs.edu/working-knowledge/get-off-your-phone-debora-spar-on-love-in-the-ai-age", "title": "Get Off Your Phone Debora Spar On Love In The AI Age", "domain": "library.hbs.edu"},
+      {"url": "https://open.substack.com/pub/therithmproject/p/the-irreplaceable-spark-of-human", "title": "The Irreplaceable Spark Of Human", "domain": "open.substack.com"},
+      {"url": "https://open.substack.com/pub/therithmproject/p/building-toward-a-tipping-point", "title": "Building Toward A Tipping Point", "domain": "open.substack.com"},
+      {"url": "https://www.nytimes.com/2026/01/30/opinion/ai-social-skills-relationships.html", "title": "AI Social Skills Relationships", "domain": "nytimes.com"},
+      {"url": "https://www.theverge.com/ai-artificial-intelligence/871006/social-network-facebook-for-ai-agents-moltbook-moltbot-openclaw", "title": "Social Network Facebook For AI Agents Moltbook Moltbot Openclaw", "domain": "theverge.com"},
+      {"url": "https://open.substack.com/pub/marisol584626/p/why-i-started-knitting", "title": "Why I Started Knitting", "domain": "open.substack.com"},
+      {"url": "https://www.youtube.com/watch?v=wwMAdSqOY2A", "title": "YouTube Video (Jan thread)", "domain": "youtube.com"},
+      {"url": "https://glendamacatangay.com/", "title": "Glenda Macatangay's Website", "domain": "glendamacatangay.com"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 8, "participant_count": 1, "start_date": "2026-01-28", "summary": "Happy 2026 + summit preview: New Year energy with excitement about an upcoming Wednesday gathering, photo shares, and logistics discussion across a small group."},
@@ -682,26 +748,24 @@ const DATA = {
       {"filename": "00000433-PHOTO-2026-02-13-11-50-52.jpg"}
     ],
     "featured_links": [
-      {"url": "https://open.substack.com/pub/humanerobot25/p/how-japan-changed-everything-and", "domain": "humanerobot25.substack.com"},
-      {"url": "https://fortune.com/2026/02/01/is-ai-a-bubble-top-economist-says-no-because-ipos-fraud/", "domain": "fortune.com"},
-      {"url": "https://youtu.be/KY-lg0CW-G0", "domain": "youtu.be"},
-      {"url": "https://open.spotify.com/episode/49CqJwwTClWIzWw1zJMpNn", "domain": "open.spotify.com"},
-      {"url": "https://www.ama.org/2025/11/11/those-who-know-less-about-ai-are-more-likely-to-adopt-it/", "domain": "ama.org"},
-      {"url": "https://heypocket.com/", "domain": "heypocket.com"},
-      {"url": "https://therithmproject.substack.com/p/wyll-how-gen-z-dating-got-stuck", "domain": "therithmproject.substack.com"},
-      {"url": "https://www.timeout.com/newyork/news/theres-an-ai-dating-cafe-opening-in-nyc-020326", "domain": "timeout.com"},
-      {"url": "https://www.childrenandscreens.org/newsroom/news/q-should-parental-permission-be-required-for-minors-to-use-ai-companions/", "domain": "childrenandscreens.org"},
-      {"url": "https://cogenerate.org/voices/", "domain": "cogenerate.org"},
-      {"url": "https://www.nbclosangeles.com/news/local/erin-whalen-da-vinci-rise-high/3851775/", "domain": "nbclosangeles.com"},
-      {"url": "https://humanintelligencemovement.org/podcast/", "domain": "humanintelligencemovement.org"},
-      {"url": "https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/", "domain": "pewresearch.org"},
-      {"url": "https://www.nytimes.com/2026/02/23/opinion/chatbots-open-claw.html", "domain": "nytimes.com"},
-      {"url": "https://www.404media.co/metas-ai-patent-to-simulate-dead-people-shows-the-dangers-of-spectral-labor/", "domain": "404media.co"},
-      {"url": "https://www.meghannolanfitzgerald.com/blog/better-a-word", "domain": "meghannolanfitzgerald.com"},
-      {"url": "https://adamgrant.net/book/vibe/", "domain": "adamgrant.net"},
-      {"url": "https://open.substack.com/pub/thebulwark/p/dilbert-creator-scott-adams-ai-resurrection-videos-elijah-schaffer", "domain": "thebulwark.substack.com"},
-      {"url": "https://pod.servicespace.org/apply/murmur2", "domain": "pod.servicespace.org"},
-      {"url": "https://www.citriniresearch.com/p/2028gic", "domain": "citriniresearch.com"}
+      {"url": "https://open.substack.com/pub/humanerobot25/p/how-japan-changed-everything-and", "title": "How Japan Changed Everything And", "domain": "open.substack.com"},
+      {"url": "https://fortune.com/2026/02/01/is-ai-a-bubble-top-economist-says-no-because-ipos-fraud/", "title": "Is AI A Bubble Top Economist Says No Because Ipos Fraud", "domain": "fortune.com"},
+      {"url": "https://youtu.be/KY-lg0CW-G0", "title": "YouTube Video (Feb thread)", "domain": "youtu.be"},
+      {"url": "https://www.ama.org/2025/11/11/those-who-know-less-about-ai-are-more-likely-to-adopt-it/", "title": "Those Who Know Less About AI Are More Likely To Adopt It", "domain": "ama.org"},
+      {"url": "https://heypocket.com/", "title": "Hey Pocket", "domain": "heypocket.com"},
+      {"url": "https://therithmproject.substack.com/p/wyll-how-gen-z-dating-got-stuck", "title": "Wyll How Gen Z Dating Got Stuck", "domain": "therithmproject.substack.com"},
+      {"url": "https://www.timeout.com/newyork/news/theres-an-ai-dating-cafe-opening-in-nyc-020326", "title": "Theres An AI Dating Cafe Opening In NYC 020326", "domain": "timeout.com"},
+      {"url": "https://www.childrenandscreens.org/newsroom/news/q-should-parental-permission-be-required-for-minors-to-use-ai-companions/", "title": "Q Should Parental Permission Be Required For Minors To Use AI Companions", "domain": "childrenandscreens.org"},
+      {"url": "https://cogenerate.org/voices/", "title": "Cogenerate — Intergenerational Voices", "domain": "cogenerate.org"},
+      {"url": "https://www.nbclosangeles.com/news/local/erin-whalen-da-vinci-rise-high/3851775/", "title": "Erin Whalen at Da Vinci Rise High — NBC LA", "domain": "nbclosangeles.com"},
+      {"url": "https://humanintelligencemovement.org/podcast/", "title": "Human Intelligence Movement Podcast", "domain": "humanintelligencemovement.org"},
+      {"url": "https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/", "title": "How Teens Use And View AI", "domain": "pewresearch.org"},
+      {"url": "https://www.nytimes.com/2026/02/23/opinion/chatbots-open-claw.html", "title": "Chatbots Open Claw", "domain": "nytimes.com"},
+      {"url": "https://www.404media.co/metas-ai-patent-to-simulate-dead-people-shows-the-dangers-of-spectral-labor/", "title": "Metas AI Patent To Simulate Dead People Shows The Dangers Of Spectral Labor", "domain": "404media.co"},
+      {"url": "https://www.meghannolanfitzgerald.com/blog/better-a-word", "title": "Better, A Word — Meghan Nolan Fitzgerald", "domain": "meghannolanfitzgerald.com"},
+      {"url": "https://adamgrant.net/book/vibe/", "title": "Vibe — Adam Grant's New Book", "domain": "adamgrant.net"},
+      {"url": "https://pod.servicespace.org/apply/murmur2", "title": "ServiceSpace Murmur Circle", "domain": "pod.servicespace.org"},
+      {"url": "https://open.substack.com/pub/thebulwark/p/dilbert-creator-scott-adams-ai-resurrection-videos-elijah-schaffer", "title": "Dilbert Creator Scott Adams AI Resurrection Videos Elijah Schaffer", "domain": "open.substack.com"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 22, "participant_count": 3, "start_date": "2026-02-13", "summary": "Peyton Klein's videos — 'can't stop thinking about this': Peyton shared 9 video clips with this phrase, triggering a 22-message thread with Michelle Culver and Rob Strain engaging in depth — the longest thread of February."},
@@ -734,28 +798,26 @@ const DATA = {
       {"filename": "00000557-PHOTO-2026-03-05-05-41-53.jpg"}
     ],
     "featured_links": [
-      {"url": "https://www.nytimes.com/2026/02/26/learning/teens-on-growing-up-with-ai.html", "domain": "nytimes.com"},
-      {"url": "https://www.cnbc.com/2026/03/04/google-gemini-ai-told-user-stage-mass-casualty-attack-suit-claims.html", "domain": "cnbc.com"},
-      {"url": "https://ssir.org/articles/entry/era-of-relational-intelligence", "domain": "ssir.org"},
-      {"url": "https://www.morningbrew.com/stories/2026/03/05/the-app-that-alerts-you-if-smart-glasses-are-close-by", "domain": "morningbrew.com"},
-      {"url": "https://www.newyorker.com/magazine/2026/03/16/love-in-the-time-of-ai-companions", "domain": "newyorker.com"},
-      {"url": "https://www.washingtonpost.com/opinions/2026/03/10/ai-schools-education-technology-artificial-intelligence/", "domain": "washingtonpost.com"},
-      {"url": "https://www.anthropic.com/research/disempowerment-patterns", "domain": "anthropic.com"},
-      {"url": "https://open.substack.com/pub/relationality/p/loneliness-democracy-and-data-the", "domain": "relationality.substack.com"},
-      {"url": "https://open.substack.com/pub/carbonandcode/p/i-made-an-ai-my-chief-of-staff", "domain": "carbonandcode.substack.com"},
-      {"url": "https://www.linkedin.com/pulse/my-bicycle-day-what-ive-learned-using-ai-myself-before-jason-weeby-87pyc", "domain": "linkedin.com"},
-      {"url": "https://podcasts.apple.com/us/podcast/solutionary-voices/id1880710569", "domain": "podcasts.apple.com"},
-      {"url": "https://valorcollegiate.org/", "domain": "valorcollegiate.org"},
-      {"url": "https://humaneeducation.org/", "domain": "humaneeducation.org"},
-      {"url": "https://urbanbelonging.com/", "domain": "urbanbelonging.com"},
-      {"url": "https://www.cnbc.com/2026/03/24/jury-reaches-verdict-in-meta-child-safety-trial-in-new-mexico.html", "domain": "cnbc.com"},
-      {"url": "https://www.nytimes.com/2026/03/25/technology/social-media-trial-verdict.html", "domain": "nytimes.com"},
-      {"url": "https://www.vulture.com/article/will-wright-proxi-the-sims-games.html", "domain": "vulture.com"},
-      {"url": "https://www.therithmproject.org/research", "domain": "therithmproject.org"},
-      {"url": "https://www.science.org/doi/10.1126/science.aec8352", "domain": "science.org"},
-      {"url": "https://open.substack.com/pub/gaylekaren/p/my-ai-prophylactic", "domain": "gaylekaren.substack.com"},
-      {"url": "https://missgayle.substack.com/p/my-mama-told-me-not-to-jump-into", "domain": "missgayle.substack.com"},
-      {"url": "https://bit.ly/a10d_announce", "domain": "bit.ly"}
+      {"url": "https://www.nytimes.com/2026/02/26/learning/teens-on-growing-up-with-ai.html", "title": "Teens On Growing Up With AI", "domain": "nytimes.com"},
+      {"url": "https://www.cnbc.com/2026/03/04/google-gemini-ai-told-user-stage-mass-casualty-attack-suit-claims.html", "title": "Google Gemini AI Told User Stage Mass Casualty Attack Suit Claims", "domain": "cnbc.com"},
+      {"url": "https://ssir.org/articles/entry/era-of-relational-intelligence", "title": "Era Of Relational Intelligence", "domain": "ssir.org"},
+      {"url": "https://www.morningbrew.com/stories/2026/03/05/the-app-that-alerts-you-if-smart-glasses-are-close-by", "title": "The App That Alerts You If Smart Glasses Are Close By", "domain": "morningbrew.com"},
+      {"url": "https://www.newyorker.com/magazine/2026/03/16/love-in-the-time-of-ai-companions", "title": "Love In The Time Of AI Companions", "domain": "newyorker.com"},
+      {"url": "https://www.washingtonpost.com/opinions/2026/03/10/ai-schools-education-technology-artificial-intelligence/", "title": "AI Schools Education Technology Artificial Intelligence", "domain": "washingtonpost.com"},
+      {"url": "https://www.anthropic.com/research/disempowerment-patterns", "title": "Disempowerment Patterns", "domain": "anthropic.com"},
+      {"url": "https://open.substack.com/pub/relationality/p/loneliness-democracy-and-data-the", "title": "Loneliness Democracy And Data The", "domain": "open.substack.com"},
+      {"url": "https://open.substack.com/pub/carbonandcode/p/i-made-an-ai-my-chief-of-staff", "title": "I Made An AI My Chief Of Staff", "domain": "open.substack.com"},
+      {"url": "https://www.linkedin.com/pulse/my-bicycle-day-what-ive-learned-using-ai-myself-before-jason-weeby-87pyc", "title": "My Bicycle Day What Ive Learned Using AI Myself Before Jason Weeby 87Pyc", "domain": "linkedin.com"},
+      {"url": "https://valorcollegiate.org/", "title": "Valor Collegiate", "domain": "valorcollegiate.org"},
+      {"url": "https://humaneeducation.org/", "title": "Institute for Humane Education", "domain": "humaneeducation.org"},
+      {"url": "https://urbanbelonging.com/", "title": "Urban Belonging", "domain": "urbanbelonging.com"},
+      {"url": "https://www.cnbc.com/2026/03/24/jury-reaches-verdict-in-meta-child-safety-trial-in-new-mexico.html", "title": "Jury Reaches Verdict In Meta Child Safety Trial In New Mexico", "domain": "cnbc.com"},
+      {"url": "https://www.nytimes.com/2026/03/25/technology/social-media-trial-verdict.html", "title": "Social Media Trial Verdict", "domain": "nytimes.com"},
+      {"url": "https://www.vulture.com/article/will-wright-proxi-the-sims-games.html", "title": "Will Wright Proxi The Sims Games", "domain": "vulture.com"},
+      {"url": "https://www.therithmproject.org/research", "title": "The Rithm Project Research", "domain": "therithmproject.org"},
+      {"url": "https://www.science.org/doi/10.1126/science.aec8352", "title": "Science: Research Paper (Mar thread)", "domain": "science.org"},
+      {"url": "https://open.substack.com/pub/gaylekaren/p/my-ai-prophylactic", "title": "My AI Prophylactic", "domain": "open.substack.com"},
+      {"url": "https://missgayle.substack.com/p/my-mama-told-me-not-to-jump-into", "title": "My Mama Told Me Not to Jump Into Anything", "domain": "missgayle.substack.com"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 21, "participant_count": 8, "start_date": "2026-03-03", "summary": "Rithm network visualization: The longest thread of March (21 messages, 8 participants) began with someone sharing a 3D visualization of the Rithm network graph — excited reactions, questions about methodology, and reflection on what the community structure reveals."},
@@ -788,36 +850,35 @@ const DATA = {
       {"filename": "00000766-PHOTO-2026-04-08-13-17-15.jpg"}
     ],
     "featured_links": [
-      {"url": "https://www.davincischools.org/pro-social-ai-in-practice-how-da-vinci-schools-is-using-technology-to-strengthen-human-support-systems/", "domain": "davincischools.org"},
-      {"url": "https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/", "domain": "sfstandard.com"},
-      {"url": "https://ongolamp.com/", "domain": "ongolamp.com"},
-      {"url": "https://www.deveillance.com/", "domain": "deveillance.com"},
-      {"url": "https://www.theludditeclub.org/programs", "domain": "theludditeclub.org"},
-      {"url": "https://www.nytimes.com/2026/04/04/technology/ai-chatbots-teen-roleplay.html", "domain": "nytimes.com"},
-      {"url": "https://mashable.com/article/anthropic-research-paper-emotion-concepts-anthropomorphizing-artificial", "domain": "mashable.com"},
-      {"url": "https://transformer-circuits.pub/2026/emotions/index.html", "domain": "transformer-circuits.pub"},
-      {"url": "https://arxiv.org/abs/2409.11733", "domain": "arxiv.org"},
-      {"url": "https://www.science.org/doi/10.1126/sciadv.abb1005", "domain": "science.org"},
-      {"url": "https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection", "domain": "apa.org"},
-      {"url": "https://fortune.com/2026/04/01/ai-slop-200-organizations-letter-youtube-google/", "domain": "fortune.com"},
-      {"url": "https://open.substack.com/pub/valkyrieholmes/p/what-is-the-price-of-unlimited-power", "domain": "valkyrieholmes.substack.com"},
-      {"url": "https://blog.google/innovation-and-ai/technology/health/mental-health-updates/", "domain": "blog.google"},
-      {"url": "https://www.mozillafoundation.org/en/nothing-personal/ai-jesus-religion-church-god-technology/", "domain": "mozillafoundation.org"},
-      {"url": "https://www.nytimes.com/2026/04/13/well/ai-chatbots-cancer.html", "domain": "nytimes.com"},
-      {"url": "https://www.nytimes.com/2026/04/14/opinion/divided-ai-romance-chatbot-love-story.html", "domain": "nytimes.com"},
-      {"url": "https://www.media.mit.edu/events/aha-symposium-raised-by-ai/", "domain": "media.mit.edu"},
-      {"url": "https://www.cstf.dev/blog/rethinking-cognitive-security", "domain": "cstf.dev"},
-      {"url": "https://coolshinyculture.substack.com/p/beyond-the-monolith-why-africa-is", "domain": "coolshinyculture.substack.com"},
-      {"url": "https://open.substack.com/pub/vivekmurthy/p/songs-for-staying-human-part-2", "domain": "vivekmurthy.substack.com"},
-      {"url": "https://www.pewresearch.org/internet/2026/04/15/teens-experiences-on-tiktok-instagram-and-snapchat/", "domain": "pewresearch.org"},
-      {"url": "https://news.gallup.com/poll/708224/gen-adoption-steady-skepticism-climbs.aspx", "domain": "news.gallup.com"},
-      {"url": "https://open.substack.com/pub/jweeby/p/how-to-be-technoselective-adopting", "domain": "jweeby.substack.com"},
-      {"url": "https://humaneeducation.org/human-connection-in-the-age-of-ai/", "domain": "humaneeducation.org"},
-      {"url": "https://www.friendsofsemelinstitute.org/events-reservations/robot-proof", "domain": "friendsofsemelinstitute.org"},
-      {"url": "https://www.lifewithmachines.media/p/young-people-are-fighting-back", "domain": "lifewithmachines.media"},
-      {"url": "https://www.families.fund/", "domain": "families.fund"},
-      {"url": "https://www.228accelerator.com/gladys-pilot", "domain": "228accelerator.com"},
-      {"url": "https://www.nytimes.com/2026/04/19/business/career-graduation-jobs-gen-z.html", "domain": "nytimes.com"}
+      {"url": "https://www.davincischools.org/pro-social-ai-in-practice-how-da-vinci-schools-is-using-technology-to-strengthen-human-support-systems/", "title": "Pro Social AI In Practice How Da Vinci Schools Is Using Technology To Strengthen Human Support Systems", "domain": "davincischools.org"},
+      {"url": "https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/", "title": "Openai AI Kids Safety Coalition", "domain": "sfstandard.com"},
+      {"url": "https://ongolamp.com/", "title": "Ongo Lamp", "domain": "ongolamp.com"},
+      {"url": "https://www.deveillance.com/", "title": "Deveillance", "domain": "deveillance.com"},
+      {"url": "https://www.theludditeclub.org/programs", "title": "Programs", "domain": "theludditeclub.org"},
+      {"url": "https://www.nytimes.com/2026/04/04/technology/ai-chatbots-teen-roleplay.html", "title": "AI Chatbots Teen Roleplay", "domain": "nytimes.com"},
+      {"url": "https://mashable.com/article/anthropic-research-paper-emotion-concepts-anthropomorphizing-artificial", "title": "Anthropic Research Paper Emotion Concepts Anthropomorphizing Artificial", "domain": "mashable.com"},
+      {"url": "https://transformer-circuits.pub/2026/emotions/index.html", "title": "Anthropic: Emotion Concepts in AI Models", "domain": "transformer-circuits.pub"},
+      {"url": "https://arxiv.org/abs/2409.11733", "title": "Measuring AI's Impact on Human Autonomy (arXiv)", "domain": "arxiv.org"},
+      {"url": "https://www.science.org/doi/10.1126/sciadv.abb1005", "title": "Science Advances: Research Paper (Apr thread)", "domain": "science.org"},
+      {"url": "https://www.apa.org/monitor/2026/01-02/trends-digital-ai-relationships-emotional-connection", "title": "Trends Digital AI Relationships Emotional Connection", "domain": "apa.org"},
+      {"url": "https://fortune.com/2026/04/01/ai-slop-200-organizations-letter-youtube-google/", "title": "AI Slop 200 Organizations Letter Youtube Google", "domain": "fortune.com"},
+      {"url": "https://blog.google/innovation-and-ai/technology/health/mental-health-updates/", "title": "Mental Health Updates", "domain": "blog.google"},
+      {"url": "https://www.mozullafoundation.org/en/nothing-personal/ai-jesus-religion-church-god-technology/", "title": "https://www.mozullafoundation.org/en/nothing-personal/ai-jesus-religion-church-god-technology/", "domain": "mozullafoundation.org"},
+      {"url": "https://www.nytimes.com/2026/04/13/well/ai-chatbots-cancer.html", "title": "AI Chatbots Cancer", "domain": "nytimes.com"},
+      {"url": "https://www.nytimes.com/2026/04/14/opinion/divided-ai-romance-chatbot-love-story.html", "title": "Divided AI Romance Chatbot Love Story", "domain": "nytimes.com"},
+      {"url": "https://www.media.mit.edu/events/aha-symposium-raised-by-ai/", "title": "Aha Symposium Raised By AI", "domain": "media.mit.edu"},
+      {"url": "https://www.cstf.dev/blog/rethinking-cognitive-security", "title": "Rethinking Cognitive Security", "domain": "cstf.dev"},
+      {"url": "https://coolshinyculture.substack.com/p/beyond-the-monolith-why-africa-is", "title": "Beyond The Monolith Why Africa Is", "domain": "coolshinyculture.substack.com"},
+      {"url": "https://open.substack.com/pub/vivekmurthy/p/songs-for-staying-human-part-2", "title": "Songs For Staying Human Part 2", "domain": "open.substack.com"},
+      {"url": "https://www.pewresearch.org/internet/2026/04/15/teens-experiences-on-tiktok-instagram-and-snapchat/", "title": "Teens Experiences On Tiktok Instagram And Snapchat", "domain": "pewresearch.org"},
+      {"url": "https://news.gallup.com/poll/708224/gen-adoption-steady-skepticism-climbs.aspx", "title": "Gen Adoption Steady Skepticism Climbs.Aspx", "domain": "news.gallup.com"},
+      {"url": "https://open.substack.com/pub/jweeby/p/how-to-be-technoselective-adopting", "title": "How To Be Technoselective Adopting", "domain": "open.substack.com"},
+      {"url": "https://humaneeducation.org/human-connection-in-the-age-of-ai/", "title": "Human Connection In The Age Of AI", "domain": "humaneeducation.org"},
+      {"url": "https://www.friendsofsemelinstitute.org/events-reservations/robot-proof", "title": "Robot Proof: Building Better People", "domain": "friendsofsemelinstitute.org"},
+      {"url": "https://www.lifewithmachines.media/p/young-people-are-fighting-back", "title": "Young People Are Fighting Back", "domain": "lifewithmachines.media"},
+      {"url": "https://www.families.fund/", "title": "Families Fund", "domain": "families.fund"},
+      {"url": "https://www.228accelerator.com/gladys-pilot", "title": "228 Accelerator — Gladys Pilot", "domain": "228accelerator.com"},
+      {"url": "https://www.nytimes.com/2026/04/19/business/career-graduation-jobs-gen-z.html", "title": "Career Graduation Jobs Gen Z", "domain": "nytimes.com"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 54, "participant_count": 8, "start_date": "2026-04-07", "summary": "Study on AI and teen social development (54 messages, 8 participants): The biggest thread in the entire dataset — a study ignited a day-long conversation debating research methodology, implications for youth safety work, policy responses, and personal experiences."},
@@ -850,27 +911,26 @@ const DATA = {
       {"filename": "00001005-PHOTO-2026-05-12-21-15-39.jpg"}
     ],
     "featured_links": [
-      {"url": "https://mailchi.mp/e4cc185a9f7f/the-power-of-beliefs", "domain": "mailchi.mp"},
-      {"url": "https://protopianprize.com/public-ai", "domain": "protopianprize.com"},
-      {"url": "https://www.ssrc.org/programs/just-tech/just-tech-fellowship/", "domain": "ssrc.org"},
-      {"url": "https://www.the-bunker.it/en/rubrica/heres-who-is-really-answering-you-when-you-chat-with-ai/", "domain": "the-bunker.it"},
-      {"url": "https://www.digitaljournal.com/life/the-emotional-recession-why-the-worlds-biggest-crisis-isnt-economic-its-emotional/article", "domain": "digitaljournal.com"},
-      {"url": "https://deepmind.google/research/publications/231971/", "domain": "deepmind.google"},
-      {"url": "https://andi.ai/#how-it-works", "domain": "andi.ai"},
-      {"url": "https://www.brookings.edu/articles/context-maxxing-cognitive-agency-generative-ai/", "domain": "brookings.edu"},
-      {"url": "https://substack.com/home/post/p-196721368", "domain": "substack.com"},
-      {"url": "https://hybridhorizons.substack.com/p/ive-been-writing-about-ai-for-two", "domain": "hybridhorizons.substack.com"},
-      {"url": "https://mollykinder2.substack.com/p/the-messy-middle", "domain": "mollykinder2.substack.com"},
-      {"url": "https://www.nytimes.com/2026/05/17/opinion/chatgpt-ai-college-school-graduation.html", "domain": "nytimes.com"},
-      {"url": "https://ddc.dk/vaerktoejer/toolkit-the-digital-ethics-compass/", "domain": "ddc.dk"},
-      {"url": "https://newprofit.org/new-profit-launches-connected-futures-cohort-discovery-forms-now-open/", "domain": "newprofit.org"},
-      {"url": "http://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html", "domain": "vatican.va"},
-      {"url": "https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research", "domain": "news.stanford.edu"},
-      {"url": "https://arxiv.org/abs/2605.05419v1", "domain": "arxiv.org"},
-      {"url": "https://www.lesswrong.com/posts/KGcE7eAdfxHchk25X/cognitive-security-as-an-ai-safety-cause-area", "domain": "lesswrong.com"},
-      {"url": "https://www.nytimes.com/2026/05/12/opinion/us-china-ai-future.html", "domain": "nytimes.com"},
-      {"url": "https://www.futurecommerce.com/posts/insiders-228-the-hunt-for-identity-and-the-teen-media-renaissance", "domain": "futurecommerce.com"},
-      {"url": "https://www.linkedin.com/pulse/i-analyzed-how-jason-write-together-here-what-transcript-jason-weeby-dchjc", "domain": "linkedin.com"}
+      {"url": "https://mailchi.mp/e4cc185a9f7f/the-power-of-beliefs", "title": "The Power of Beliefs — Shawn Achor (free copy)", "domain": "mailchi.mp"},
+      {"url": "https://protopianprize.com/public-ai", "title": "Protopian Prize — Public AI", "domain": "protopianprize.com"},
+      {"url": "https://www.ssrc.org/programs/just-tech/just-tech-fellowship/", "title": "Just Tech Fellowship", "domain": "ssrc.org"},
+      {"url": "https://www.the-bunker.it/en/rubrica/heres-who-is-really-answering-you-when-you-chat-with-ai/", "title": "Here's Who Is Really Answering You When You Chat With AI", "domain": "the-bunker.it"},
+      {"url": "https://www.digitaljournal.com/life/the-emotional-recession-why-the-worlds-biggest-crisis-isnt-economic-its-emotional/article", "title": "Article", "domain": "digitaljournal.com"},
+      {"url": "https://deepmind.google/research/publications/231971/", "title": "Why AI Can Never Be Conscious — DeepMind Research", "domain": "deepmind.google"},
+      {"url": "https://andi.ai/#how-it-works", "title": "Andi.ai — AI Search with Human Curiosity", "domain": "andi.ai"},
+      {"url": "https://www.brookings.edu/articles/context-maxxing-cognitive-agency-generative-ai/", "title": "Context Maxxing Cognitive Agency Generative AI", "domain": "brookings.edu"},
+      {"url": "https://hybridhorizons.substack.com/p/ive-been-writing-about-ai-for-two", "title": "Ive Been Writing About AI For Two", "domain": "hybridhorizons.substack.com"},
+      {"url": "https://mollykinder2.substack.com/p/the-messy-middle", "title": "The Messy Middle", "domain": "mollykinder2.substack.com"},
+      {"url": "https://www.nytimes.com/2026/05/17/opinion/chatgpt-ai-college-school-graduation.html", "title": "Chatgpt AI College School Graduation", "domain": "nytimes.com"},
+      {"url": "https://ddc.dk/vaerktoejer/toolkit-the-digital-ethics-compass/", "title": "Toolkit The Digital Ethics Compass", "domain": "ddc.dk"},
+      {"url": "https://newprofit.org/new-profit-launches-connected-futures-cohort-discovery-forms-now-open/", "title": "New Profit Launches Connected Futures Cohort Discovery Forms Now Open", "domain": "newprofit.org"},
+      {"url": "http://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html", "title": "Magnifica Humanitas — Pope Leo XIV's Encyclical on AI", "domain": "vatican.va"},
+      {"url": "https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research", "title": "AI Advice Sycophantic Models Research", "domain": "news.stanford.edu"},
+      {"url": "https://arxiv.org/abs/2605.05419v1", "title": "Cognitive Security as an AI Safety Cause Area (arXiv)", "domain": "arxiv.org"},
+      {"url": "https://www.lesswrong.com/posts/KGcE7eAdfxHchk25X/cognitive-security-as-an-ai-safety-cause-area", "title": "Cognitive Security As An AI Safety Cause Area", "domain": "lesswrong.com"},
+      {"url": "https://www.nytimes.com/2026/05/12/opinion/us-china-ai-future.html", "title": "US China AI Future", "domain": "nytimes.com"},
+      {"url": "https://www.futurecommerce.com/posts/insiders-228-the-hunt-for-identity-and-the-teen-media-renaissance", "title": "Insiders 228 The Hunt For Identity And The Teen Media Renaissance", "domain": "futurecommerce.com"},
+      {"url": "https://substack.com/home/post/p-196721368", "title": "A Roadmap for Community Builders to Earn a Living Wage", "domain": "substack.com"}
     ],
     "top_3_threads": [
       {"rank": 1, "message_count": 13, "participant_count": 6, "start_date": "2026-05-08", "summary": "Mary Jo's UCLA research on social discrimination: Mary Jo shared her doctoral work on navigating workplace bias; Michelle Culver asked thoughtful questions about how stories would be held, and the community rallied around the project."},
@@ -881,7 +941,7 @@ const DATA = {
 };
 
 const MONTHS = Object.keys(DATA);
-const IMG_BASE = 'WhatsApp Chat - Rithm Town Square/';
+const IMG_BASE = 'export/';
 
 let currentIdx = 0;
 
@@ -1048,10 +1108,30 @@ function renderConvos(mo) {
 }
 
 // ── PHOTOS ──
+// ── CAROUSEL ──
+let carouselOffset = 0;
+
+function carouselMove(dir) {
+  const track = document.getElementById('photoGrid');
+  const outer = track.parentElement;
+  const thumbW = track.querySelector('.photo-thumb, .photo-placeholder');
+  if (!thumbW) return;
+  const itemW = thumbW.offsetWidth + 10; // gap
+  const visibleW = outer.offsetWidth;
+  const totalW = track.scrollWidth;
+  const maxOffset = Math.max(0, totalW - visibleW);
+  carouselOffset = Math.max(0, Math.min(maxOffset, carouselOffset + dir * itemW * 2));
+  track.style.transform = `translateX(-${carouselOffset}px)`;
+  document.getElementById('cPrev').disabled = carouselOffset <= 0;
+  document.getElementById('cNext').disabled = carouselOffset >= maxOffset;
+}
+
 function renderPhotos(mo) {
   const d = DATA[mo];
-  const grid = document.getElementById('photoGrid');
-  grid.innerHTML = '';
+  const track = document.getElementById('photoGrid');
+  track.innerHTML = '';
+  carouselOffset = 0;
+  track.style.transform = 'translateX(0)';
   d.photos.forEach(p => {
     const path = IMG_BASE + p.filename;
     const img = document.createElement('img');
@@ -1059,14 +1139,21 @@ function renderPhotos(mo) {
     img.src = path;
     img.alt = '';
     img.onerror = function() {
-      this.style.display = 'none';
-      const ph = document.createElement('div');
-      ph.className = 'photo-placeholder';
-      ph.textContent = '🖼';
-      grid.appendChild(ph);
+      this.replaceWith((() => {
+        const ph = document.createElement('div');
+        ph.className = 'photo-placeholder';
+        ph.textContent = '🖼';
+        return ph;
+      })());
     };
     img.onclick = () => openLightbox(path);
-    grid.appendChild(img);
+    track.appendChild(img);
+  });
+  // Update arrow states after images settle
+  requestAnimationFrame(() => {
+    document.getElementById('cPrev').disabled = true;
+    const outer = track.parentElement;
+    document.getElementById('cNext').disabled = track.scrollWidth <= outer.offsetWidth + 4;
   });
 }
 
@@ -1079,11 +1166,10 @@ function renderLinks(mo) {
     const item = document.createElement('div');
     item.className = 'link-item';
     const domain = l.domain || '';
-    const title = l.url.replace(/https?:\/\/[^/]+/, '').replace(/[?#].*/, '').replace(/\/$/, '') || '/';
     item.innerHTML = `
       <div class="link-dot"></div>
-      <div><a href="${l.url}" target="_blank" rel="noopener">${l.domain}</a>
-      <span style="color:var(--text-muted);font-size:10px;display:block;word-break:break-all;">${title.length > 60 ? title.slice(0,60)+'…' : title}</span></div>
+      <div><a href="${l.url}" target="_blank" rel="noopener">${l.title || l.domain}</a>
+      <span style="color:var(--text-muted);font-size:10px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;">${l.url}</span></div>
     `;
     list.appendChild(item);
   });
