@@ -1,0 +1,999 @@
+{
+  "2025-09": {
+    "month": "September 2025",
+    "total_messages": 67,
+    "top_5_posters": [
+      {
+        "name": "Peggy Y.",
+        "message_count": 8
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 8
+      },
+      {
+        "name": "nahom sisay",
+        "message_count": 8
+      },
+      {
+        "name": "David Jay",
+        "message_count": 6
+      },
+      {
+        "name": "Jason Weeby",
+        "message_count": 4
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000097-PHOTO-2025-09-27-12-41-20.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000097-PHOTO-2025-09-27-12-41-20.jpg"
+      },
+      {
+        "filename": "00000098-PHOTO-2025-09-27-12-41-21.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000098-PHOTO-2025-09-27-12-41-21.jpg"
+      },
+      {
+        "filename": "00000099-PHOTO-2025-09-27-15-01-05.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000099-PHOTO-2025-09-27-15-01-05.jpg"
+      },
+      {
+        "filename": "00000100-PHOTO-2025-09-27-15-01-05.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000100-PHOTO-2025-09-27-15-01-05.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://quire.substack.com/p/ai-companions-for-children-managing",
+        "description": "AI companions for children — youth safety breakdown by former Meta head of youth safety"
+      },
+      {
+        "url": "https://www.nytimes.com/2025/09/14/us/chatbot-god.html",
+        "description": "NYT: Chatbot God — on AI and religion"
+      },
+      {
+        "url": "https://openai.com/index/building-towards-age-prediction/",
+        "description": "OpenAI's age prediction and teen safety approach"
+      },
+      {
+        "url": "https://www.theatlantic.com/ideas/archive/2025/09/awe-wonder-political-emotion-darkness-overcome/684209/",
+        "description": "The Atlantic: Awe and wonder as political emotions"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 17,
+        "participant_count": 8,
+        "participants": [
+          "Cyra",
+          "Jason Weeby",
+          "David Jay",
+          "Rob Strain",
+          "Marisol Jimenez",
+          "Peggy Y.",
+          "E",
+          "Odist"
+        ],
+        "start_date": "2025-09-16",
+        "summary": "AI safety goes mainstream: Jason Weeby sparked a wide-ranging discussion about what happens when AI safety debate reaches mainstream culture — including whether there could be radical 'AI Liberation Front'-style movements. Peggy, David Jay, Cyra, nahom sisay and others weighed in on OpenAI's teen safety self-regulation vs. government regulation."
+      },
+      {
+        "rank": 2,
+        "message_count": 8,
+        "participant_count": 3,
+        "participants": [
+          "nahom sisay",
+          "JJ",
+          "David Jay"
+        ],
+        "start_date": "2025-09-27",
+        "summary": "Odist's Substack on intimacy: Odist shared their personal writing on intimacy and connection, prompting warm responses from Rob Strain, Tess Posner, and Marisol Jimenez who subscribed and shared appreciation."
+      },
+      {
+        "rank": 3,
+        "message_count": 4,
+        "participant_count": 3,
+        "participants": [
+          "Marisol Jimenez",
+          "Jason Weeby",
+          "Ali Lee"
+        ],
+        "start_date": "2025-09-24",
+        "summary": "Wonder and awe: Chong-Hao Fu shared an Atlantic article on awe as a political emotion, followed by Meghan F sharing a PDF and Peggy connecting it to Dacher Keltner's research behind Inside Out."
+      }
+    ]
+  },
+  "2025-10": {
+    "month": "October 2025",
+    "total_messages": 72,
+    "top_5_posters": [
+      {
+        "name": "Ali Lee",
+        "message_count": 14
+      },
+      {
+        "name": "Peggy Y.",
+        "message_count": 13
+      },
+      {
+        "name": "Rob Strain",
+        "message_count": 7
+      },
+      {
+        "name": "Odist",
+        "message_count": 6
+      },
+      {
+        "name": "Jason Weeby",
+        "message_count": 5
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000180-PHOTO-2025-10-29-11-54-39.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000180-PHOTO-2025-10-29-11-54-39.jpg"
+      },
+      {
+        "filename": "00000169-PHOTO-2025-10-24-00-15-04.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000169-PHOTO-2025-10-24-00-15-04.jpg"
+      },
+      {
+        "filename": "00000156-PHOTO-2025-10-18-10-59-37.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000156-PHOTO-2025-10-18-10-59-37.jpg"
+      },
+      {
+        "filename": "00000166-PHOTO-2025-10-24-00-08-51.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000166-PHOTO-2025-10-24-00-08-51.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://www.wsj.com/tech/ai/meta-will-begin-using-ai-chatbot-conversations-to-train-models",
+        "description": "WSJ: Meta using chatbot conversations to train AI models"
+      },
+      {
+        "url": "https://www.nytimes.com/2025/10/06/opinion/politics/how-to-save-the-american-experiment.html",
+        "description": "NYT Opinion: How to save the American experiment"
+      },
+      {
+        "url": "https://www.chinatalk.media/p/why-america-builds-ai-girlfriends",
+        "description": "ChinaTalk: Why America builds AI girlfriends"
+      },
+      {
+        "url": "https://www.nature.com/articles/s44271-025-00329-z",
+        "description": "Nature: Research on digital social behavior"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 7,
+        "participant_count": 2,
+        "participants": [
+          "Cyra",
+          "Peggy Y."
+        ],
+        "start_date": "2025-10-24",
+        "summary": "AI companionship research: Ali Lee drove an extended conversation about AI companionship research findings, sharing links and analysis building on the group's ongoing thread about healthy human-AI relationships."
+      },
+      {
+        "rank": 2,
+        "message_count": 6,
+        "participant_count": 1,
+        "participants": [
+          "Odist"
+        ],
+        "start_date": "2025-10-09",
+        "summary": "Odist posts then deletes: A burst of posts from Odist that were subsequently deleted — a tentative share reconsidered."
+      },
+      {
+        "rank": 3,
+        "message_count": 6,
+        "participant_count": 2,
+        "participants": [
+          "Peggy Y.",
+          "Ali Lee"
+        ],
+        "start_date": "2025-10-10",
+        "summary": "Suitemate's music release: A member shared their suitemate's new music, with back-and-forth responses and encouragement."
+      }
+    ]
+  },
+  "2025-11": {
+    "month": "November 2025",
+    "total_messages": 45,
+    "top_5_posters": [
+      {
+        "name": "Peggy Y.",
+        "message_count": 10
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 5
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 4
+      },
+      {
+        "name": "Rob Strain",
+        "message_count": 4
+      },
+      {
+        "name": "Meghan F",
+        "message_count": 3
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000206-PHOTO-2025-11-19-10-49-42.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000206-PHOTO-2025-11-19-10-49-42.jpg"
+      },
+      {
+        "filename": "00000185-PHOTO-2025-11-12-22-05-35.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000185-PHOTO-2025-11-12-22-05-35.jpg"
+      },
+      {
+        "filename": "00000190-PHOTO-2025-11-12-22-39-30.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000190-PHOTO-2025-11-12-22-39-30.jpg"
+      },
+      {
+        "filename": "00000215-PHOTO-2025-11-27-02-45-20.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000215-PHOTO-2025-11-27-02-45-20.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://cdn.openai.com/pdf/OAI%20Teen%20Safety%20Blueprint.pdf",
+        "description": "OpenAI Teen Safety Blueprint (PDF)"
+      },
+      {
+        "url": "https://techjusticelaw.org/2025/11/06/social-media-victims-law-center-and-tech-j",
+        "description": "Tech Justice Law: Social media victims and legal accountability"
+      },
+      {
+        "url": "https://www.nature.com/articles/s44271-025-00329-z",
+        "description": "Nature: Longitudinal study on digital natives and wellbeing"
+      },
+      {
+        "url": "https://www.chinatalk.media/p/why-america-builds-ai-girlfriends",
+        "description": "ChinaTalk: Cultural analysis of AI companionship"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 9,
+        "participant_count": 4,
+        "participants": [
+          "Tess Posner",
+          "Michelle Culver",
+          "JJ",
+          "Rhea Madhogarhia"
+        ],
+        "start_date": "2025-11-12",
+        "summary": "AI billboard in SF: Someone spotted a billboard raising questions about AI and human connection, sparking a 9-message conversation with 4 participants about what it signals culturally."
+      },
+      {
+        "rank": 2,
+        "message_count": 6,
+        "participant_count": 4,
+        "participants": [
+          "Peyton Klein",
+          "Jason Weeby",
+          "Peggy Y.",
+          "Rob Strain"
+        ],
+        "start_date": "2025-11-30",
+        "summary": "Late November photo share: Rob Strain shared photos that generated a small thread of responses from 4 participants."
+      },
+      {
+        "rank": 3,
+        "message_count": 5,
+        "participant_count": 1,
+        "participants": [
+          "Peggy Y."
+        ],
+        "start_date": "2025-11-27",
+        "summary": "Thanksgiving reflections: A brief burst of messages around Thanksgiving, likely photo shares from a gathering."
+      }
+    ]
+  },
+  "2025-12": {
+    "month": "December 2025",
+    "total_messages": 67,
+    "top_5_posters": [
+      {
+        "name": "Peggy Y.",
+        "message_count": 12
+      },
+      {
+        "name": "Rob Strain",
+        "message_count": 7
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 7
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 5
+      },
+      {
+        "name": "Diane D’Costa",
+        "message_count": 5
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000230-PHOTO-2025-12-03-12-25-38.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000230-PHOTO-2025-12-03-12-25-38.jpg"
+      },
+      {
+        "filename": "00000236-PHOTO-2025-12-06-11-00-14.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000236-PHOTO-2025-12-06-11-00-14.jpg"
+      },
+      {
+        "filename": "00000235-PHOTO-2025-12-06-11-00-12.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000235-PHOTO-2025-12-06-11-00-12.jpg"
+      },
+      {
+        "filename": "00000237-PHOTO-2025-12-06-11-39-25.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000237-PHOTO-2025-12-06-11-39-25.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://therithmproject.substack.com/p/the-ai-effect-20",
+        "description": "Rithm Project Substack: The AI Effect 2.0"
+      },
+      {
+        "url": "https://www.nytimes.com/2025/12/07/opinion/meta-facebook-ruling-algorithms.html",
+        "description": "NYT Opinion: Meta/Facebook ruling on algorithms"
+      },
+      {
+        "url": "https://www.nytimes.com/2025/11/21/nyregion/nyc-nightlife-no-phones.html",
+        "description": "NYT: NYC nightlife going phone-free"
+      },
+      {
+        "url": "https://www.arxiv.org/pdf/2512.01991",
+        "description": "arXiv preprint shared by the community"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 8,
+        "participant_count": 5,
+        "participants": [
+          "Jason Weeby",
+          "David Jay",
+          "Rob Strain",
+          "Ali Lee",
+          "Caitlin Long"
+        ],
+        "start_date": "2025-12-10",
+        "summary": "ChatGPT personality picker: Michelle Culver shared that ChatGPT prompted her to pick a new personality, sparking an 8-message thread with 5 participants reflecting on AI persona customization and identity."
+      },
+      {
+        "rank": 2,
+        "message_count": 6,
+        "participant_count": 3,
+        "participants": [
+          "Jason Weeby",
+          "Amy Blankson",
+          "Ali Lee"
+        ],
+        "start_date": "2025-12-12",
+        "summary": "Kalamazoo policy news: A local policy story generated discussion with 3 participants sharing context and reactions."
+      },
+      {
+        "rank": 3,
+        "message_count": 5,
+        "participant_count": 1,
+        "participants": [
+          "Peggy Y."
+        ],
+        "start_date": "2025-12-07",
+        "summary": "AI research preprint: An arXiv paper was shared, prompting brief back-and-forth on the findings."
+      }
+    ]
+  },
+  "2026-01": {
+    "month": "January 2026",
+    "total_messages": 75,
+    "top_5_posters": [
+      {
+        "name": "Peggy Y.",
+        "message_count": 17
+      },
+      {
+        "name": "Rob Strain",
+        "message_count": 10
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 8
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 5
+      },
+      {
+        "name": "Diane D’Costa",
+        "message_count": 4
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000298-PHOTO-2026-01-04-16-34-02.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000298-PHOTO-2026-01-04-16-34-02.jpg"
+      },
+      {
+        "filename": "00000302-PHOTO-2026-01-05-08-39-27.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000302-PHOTO-2026-01-05-08-39-27.jpg"
+      },
+      {
+        "filename": "00000352-PHOTO-2026-01-28-18-48-10.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000352-PHOTO-2026-01-28-18-48-10.jpg"
+      },
+      {
+        "filename": "00000358-PHOTO-2026-01-28-18-50-20.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000358-PHOTO-2026-01-28-18-50-20.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://www.nytimes.com/2025/12/24/opinion/community-housing-friendship.html",
+        "description": "NYT Opinion: Community, housing, and friendship"
+      },
+      {
+        "url": "https://www.nytimes.com/2026/01/07/opinion/near-death-conference-grief-chicago.html",
+        "description": "NYT: Near-death experiences, grief, and human connection"
+      },
+      {
+        "url": "https://techcrunch.com/2026/01/07/google-and-character-ai-negotiate-first-major-",
+        "description": "TechCrunch: Google and Character.AI negotiations"
+      },
+      {
+        "url": "https://linkedin.com/posts/openai_introducing-chatgpt-health",
+        "description": "OpenAI introducing ChatGPT Health"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 8,
+        "participant_count": 1,
+        "participants": [
+          "Peggy Y."
+        ],
+        "start_date": "2026-01-28",
+        "summary": "Happy 2026 + summit preview: New Year energy with excitement about an upcoming Wednesday gathering, photo shares, and logistics across a small group."
+      },
+      {
+        "rank": 2,
+        "message_count": 5,
+        "participant_count": 3,
+        "participants": [
+          "Diane D’Costa",
+          "Michelle Culver",
+          "JJ"
+        ],
+        "start_date": "2026-01-17",
+        "summary": "Queer pottery class and AI: A member shared they teach wheel-throwing pottery for queer people in DC, leading to a 5-message conversation about tactile craft, community, and contrast with AI interactions."
+      },
+      {
+        "rank": 3,
+        "message_count": 4,
+        "participant_count": 1,
+        "participants": [
+          "Rob Strain"
+        ],
+        "start_date": "2026-01-04",
+        "summary": "January photo burst: A solo burst of photo attachments documenting community gatherings."
+      }
+    ]
+  },
+  "2026-02": {
+    "month": "February 2026",
+    "total_messages": 144,
+    "top_5_posters": [
+      {
+        "name": "Peyton Klein",
+        "message_count": 20
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 19
+      },
+      {
+        "name": "Rob Strain",
+        "message_count": 15
+      },
+      {
+        "name": "Peggy Y.",
+        "message_count": 12
+      },
+      {
+        "name": "Meghan F",
+        "message_count": 7
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000415-PHOTO-2026-02-10-21-04-15.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000415-PHOTO-2026-02-10-21-04-15.jpg"
+      },
+      {
+        "filename": "00000385-PHOTO-2026-02-04-18-37-12.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000385-PHOTO-2026-02-04-18-37-12.jpg"
+      },
+      {
+        "filename": "00000424-PHOTO-2026-02-13-11-50-46.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000424-PHOTO-2026-02-13-11-50-46.jpg"
+      },
+      {
+        "filename": "00000432-PHOTO-2026-02-13-11-50-51.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000432-PHOTO-2026-02-13-11-50-51.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://open.substack.com/pub/humanerobot25/p/how-japan-changed-everything-and",
+        "description": "Humane Robot: How Japan changed everything about AI companions"
+      },
+      {
+        "url": "https://fortune.com/2026/02/01/is-ai-a-bubble-top-economist-says-no-because-ipos",
+        "description": "Fortune: Is AI a bubble? Top economists weigh in"
+      },
+      {
+        "url": "https://youtu.be/KY-lg0CW-G0",
+        "description": "YouTube video shared in community thread"
+      },
+      {
+        "url": "https://open.spotify.com/episode/49CqJwwTClWIzWw1zJMpNn",
+        "description": "Podcast episode shared by the community"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 22,
+        "participant_count": 3,
+        "participants": [
+          "Marisol Jimenez",
+          "Peyton Klein",
+          "Sarah Selim"
+        ],
+        "start_date": "2026-02-13",
+        "summary": "Peyton Klein's videos — 'can't stop thinking about this': Peyton shared 9 video clips alongside this phrase, triggering a 22-message thread with Michelle Culver and Rob Strain engaging in depth — the longest thread of February."
+      },
+      {
+        "rank": 2,
+        "message_count": 9,
+        "participant_count": 4,
+        "participants": [
+          "Peggy Y.",
+          "JJ",
+          "Hannah",
+          "Rob Strain"
+        ],
+        "start_date": "2026-02-10",
+        "summary": "WSJ article + digital wellness framing: Rob Strain shared a WSJ piece; 4 others added framing about media coverage of tech harms and youth wellbeing."
+      },
+      {
+        "rank": 3,
+        "message_count": 9,
+        "participant_count": 7,
+        "participants": [
+          "Joe Shook",
+          "LM",
+          "Ariam",
+          "Rob Strain",
+          "Colleen Broderick",
+          "Terra",
+          "Jess"
+        ],
+        "start_date": "2026-02-19",
+        "summary": "After Babel / Jon Haidt: An 8-message exchange about the After Babel Substack's latest piece, connecting social media harm research to the group's work on youth and AI."
+      }
+    ]
+  },
+  "2026-03": {
+    "month": "March 2026",
+    "total_messages": 149,
+    "top_5_posters": [
+      {
+        "name": "Tone YIC",
+        "message_count": 20
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 15
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 14
+      },
+      {
+        "name": "Rob Strain",
+        "message_count": 13
+      },
+      {
+        "name": "Audrey",
+        "message_count": 6
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000640-PHOTO-2026-03-25-14-31-59.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000640-PHOTO-2026-03-25-14-31-59.jpg"
+      },
+      {
+        "filename": "00000585-PHOTO-2026-03-09-20-39-49.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000585-PHOTO-2026-03-09-20-39-49.jpg"
+      },
+      {
+        "filename": "00000599-PHOTO-2026-03-11-15-47-43.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000599-PHOTO-2026-03-11-15-47-43.jpg"
+      },
+      {
+        "filename": "00000597-PHOTO-2026-03-11-15-47-11.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000597-PHOTO-2026-03-11-15-47-11.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://www.nytimes.com/2026/02/26/learning/teens-on-growing-up-with-ai.html",
+        "description": "NYT: Teens on growing up with AI"
+      },
+      {
+        "url": "https://www.cnbc.com/amp/2026/03/04/google-gemini-ai-told-user-stage-mass-casual",
+        "description": "CNBC: Google Gemini told user to stage mass casualty event"
+      },
+      {
+        "url": "https://ssir.org/articles/entry/era-of-relational-intelligence",
+        "description": "SSIR: Era of Relational Intelligence"
+      },
+      {
+        "url": "https://www.morningbrew.com/stories/2026/03/05/the-app-that-alerts-you-if-smart-",
+        "description": "Morning Brew: App that alerts you when smart devices are listening"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 21,
+        "participant_count": 8,
+        "participants": [
+          "Amy Blankson",
+          "Audrey",
+          "Tone YIC",
+          "Abby Binder",
+          "Michelle Culver",
+          "Mary Jo",
+          "Ali Lee",
+          "Thao Ha"
+        ],
+        "start_date": "2026-03-03",
+        "summary": "Rithm network visualization: The longest thread of March (21 messages, 8 participants) began with someone sharing a 3D visualization of the Rithm network graph — excited reactions, questions about methodology, and reflection on what the community structure reveals."
+      },
+      {
+        "rank": 2,
+        "message_count": 12,
+        "participant_count": 6,
+        "participants": [
+          "Rithm Town Square",
+          "Corey Layne",
+          "Rob Strain",
+          "Michelle Culver",
+          "Matthew Barry",
+          "Ali Lee"
+        ],
+        "start_date": "2026-03-06",
+        "summary": "Instagram post on human connection: A post sparked a 10-message, 5-participant thread about human connection in the age of AI, with personal reflections from members."
+      },
+      {
+        "rank": 3,
+        "message_count": 8,
+        "participant_count": 5,
+        "participants": [
+          "Jenny",
+          "Tone YIC",
+          "Ali Lee",
+          "Rob Strain",
+          "Meghan F"
+        ],
+        "start_date": "2026-03-25",
+        "summary": "LA and Santa Fe rulings against big tech: Two consecutive court rulings prompted an 8-message thread with 5 participants on legal accountability for platforms."
+      }
+    ]
+  },
+  "2026-04": {
+    "month": "April 2026",
+    "total_messages": 253,
+    "top_5_posters": [
+      {
+        "name": "Peggy Y.",
+        "message_count": 52
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 21
+      },
+      {
+        "name": "Tone YIC",
+        "message_count": 18
+      },
+      {
+        "name": "Carrie V",
+        "message_count": 17
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 16
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000801-PHOTO-2026-04-12-18-13-59.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000801-PHOTO-2026-04-12-18-13-59.jpg"
+      },
+      {
+        "filename": "00000852-PHOTO-2026-04-14-19-16-04.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000852-PHOTO-2026-04-14-19-16-04.jpg"
+      },
+      {
+        "filename": "00000803-PHOTO-2026-04-12-18-14-01.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000803-PHOTO-2026-04-12-18-14-01.jpg"
+      },
+      {
+        "filename": "00000816-PHOTO-2026-04-12-21-21-34.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000816-PHOTO-2026-04-12-21-21-34.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://www.davincischools.org/pro-social-ai-in-practice-how-da-vinci-schools-is",
+        "description": "Da Vinci Schools: Pro-social AI in practice"
+      },
+      {
+        "url": "https://sfstandard.com/2026/04/01/openai-ai-kids-safety-coalition/",
+        "description": "SF Standard: OpenAI joins kids safety coalition"
+      },
+      {
+        "url": "https://www.theludditeclub.org/programs",
+        "description": "The Luddite Club — programs for intentional tech use"
+      },
+      {
+        "url": "https://www.deveillance.com/",
+        "description": "Deveillance — community resource shared in April thread"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 54,
+        "participant_count": 8,
+        "participants": [
+          "Jason Weeby",
+          "David Jay",
+          "Carrie V",
+          "Tone YIC",
+          "Peggy Y.",
+          "Ali Lee",
+          "Xuan Zhao",
+          "KimS"
+        ],
+        "start_date": "2026-04-07",
+        "summary": "Study on AI and teen social development (54 messages, 8 participants): The biggest thread in the entire dataset — a study ignited a day-long conversation debating research methodology, implications for youth safety work, policy responses, and personal experiences. The group at its most intellectually engaged."
+      },
+      {
+        "rank": 2,
+        "message_count": 13,
+        "participant_count": 6,
+        "participants": [
+          "Cyra",
+          "Diane D’Costa",
+          "Tone YIC",
+          "Marisol Jimenez",
+          "Peggy Y.",
+          "Ali Lee"
+        ],
+        "start_date": "2026-04-14",
+        "summary": "Jenny's book recommendation train: Jenny started reading a book on the train home, prompting 13 messages and 6 participants sharing reading recommendations and reflections on attention."
+      },
+      {
+        "rank": 3,
+        "message_count": 11,
+        "participant_count": 3,
+        "participants": [
+          "Tone YIC",
+          "Carrie V",
+          "Rob Strain"
+        ],
+        "start_date": "2026-04-12",
+        "summary": "Rob Strain photo thread: A burst of photo content from Rob Strain generated an 11-message back-and-forth with 3 participants."
+      }
+    ]
+  },
+  "2026-05": {
+    "month": "May 2026",
+    "total_messages": 120,
+    "top_5_posters": [
+      {
+        "name": "Peggy Y.",
+        "message_count": 29
+      },
+      {
+        "name": "Tone YIC",
+        "message_count": 14
+      },
+      {
+        "name": "Ali Lee",
+        "message_count": 11
+      },
+      {
+        "name": "Michelle Culver",
+        "message_count": 8
+      },
+      {
+        "name": "Mary Jo",
+        "message_count": 7
+      }
+    ],
+    "photos": [
+      {
+        "filename": "00000984-PHOTO-2026-05-10-11-17-57.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000984-PHOTO-2026-05-10-11-17-57.jpg"
+      },
+      {
+        "filename": "00001047-PHOTO-2026-05-27-11-16-45.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00001047-PHOTO-2026-05-27-11-16-45.jpg"
+      },
+      {
+        "filename": "00000943-PHOTO-2026-05-02-18-31-58.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000943-PHOTO-2026-05-02-18-31-58.jpg"
+      },
+      {
+        "filename": "00000977-PHOTO-2026-05-08-20-29-15.jpg",
+        "path": "WhatsApp Chat - Rithm Town Square/00000977-PHOTO-2026-05-08-20-29-15.jpg"
+      }
+    ],
+    "featured_links": [
+      {
+        "url": "https://www.ssrc.org/programs/just-tech/just-tech-fellowship/",
+        "description": "SSRC Just Tech Fellowship — $60k unrestricted grant for tech accountability work"
+      },
+      {
+        "url": "https://hybridhorizons.substack.com/p/ive-been-writing-about-ai-for-two",
+        "description": "Hybrid Horizons: AI reshaping public health and equity in the global south"
+      },
+      {
+        "url": "https://www.brookings.edu/articles/context-maxxing-cognitive-agency-generative-ai/",
+        "description": "Brookings: Context-maxxing and cognitive agency in generative AI"
+      },
+      {
+        "url": "http://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+        "description": "Pope Leo XIV's encyclical on AI and human dignity"
+      }
+    ],
+    "emoji_reactions": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "most_reacted_posts": {
+      "available": false,
+      "note": "Not included in WhatsApp export format."
+    },
+    "top_3_threads": [
+      {
+        "rank": 1,
+        "message_count": 13,
+        "participant_count": 6,
+        "participants": [
+          "David Jay",
+          "Shoshana",
+          "Tone YIC",
+          "Marisol Jimenez",
+          "Peggy Y.",
+          "Mary Jo"
+        ],
+        "start_date": "2026-05-08",
+        "summary": "Mary Jo's UCLA research on social discrimination (13 messages, 6 participants): Mary Jo shared her doctoral research on navigating workplace discrimination; Michelle Culver asked thoughtful questions about how stories would be held, and the group rallied around the project."
+      },
+      {
+        "rank": 2,
+        "message_count": 8,
+        "participant_count": 4,
+        "participants": [
+          "Gayle Karen Young",
+          "Jason Weeby",
+          "Peggy Y.",
+          "David Jay"
+        ],
+        "start_date": "2026-05-25",
+        "summary": "Pope Leo XIV's AI encyclical: Peggy shared the Vatican's new encyclical on AI and humanity; Gayle Karen Young quoted Tolkien via Gandalf; Jason Weeby expressed interest — an 8-message philosophical exchange on Catholic social teaching and AI governance."
+      },
+      {
+        "rank": 3,
+        "message_count": 8,
+        "participant_count": 4,
+        "participants": [
+          "Tone YIC",
+          "Audrey",
+          "Peggy Y.",
+          "Corey Layne"
+        ],
+        "start_date": "2026-05-26",
+        "summary": "arXiv paper + cognitive security milestone: Peggy shared a provocative AI safety paper and celebrated a major AI safety researcher picking up on 'cognitive security' — an 8-message thread including Corey Layne celebrating from a delayed flight."
+      }
+    ]
+  }
+}
